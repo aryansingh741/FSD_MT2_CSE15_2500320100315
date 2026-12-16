@@ -1,97 +1,45 @@
-# E-Commerce Management System REST API
+# Experiment 1 – Node.js Events and Event Loop
 
-Backend REST API built with **Node.js**, **Express**, and **MongoDB (Mongoose)** supporting Product Management, Shopping Cart Management, and Order Management.
+## Aim
 
-## Prerequisites
+To understand event handling and the event loop mechanism in Node.js.
 
-- Node.js (v18+)
-- MongoDB running locally (default: `mongodb://127.0.0.1:27017/ecommerce_db`) or a MongoDB Atlas URI in `.env`
+## Objective
 
-## Setup & Run
+To work with Node.js `EventEmitter`, event handling, and asynchronous execution.
 
-```bash
-npm install
-npm start
-```
+## Technologies Used
 
-For development with auto-reload:
+* Node.js
+* JavaScript
+* EventEmitter
 
-```bash
-npm run dev
-```
+## Main File
 
-## API Endpoints
+`exp1.js`
 
-### Module 1: Product Management (`/api/products`)
+## Description
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/products` | Add a new product |
-| `GET` | `/api/products` | Retrieve all products |
-| `GET` | `/api/products/:id` | Retrieve product by ID |
-| `PUT` | `/api/products/:id` | Update product details |
-| `DELETE` | `/api/products/:id` | Delete a product |
+This experiment demonstrates event-based programming in Node.js using events and event handlers.
 
-**Sample `POST /api/products` body:**
-```json
-{
-  "productName": "Wireless Mouse",
-  "category": "Electronics",
-  "price": 29.99,
-  "stock": 50,
-  "description": "Ergonomic 2.4GHz wireless optical mouse"
-}
-```
+It also covers asynchronous execution using mechanisms such as:
 
-### Module 2: Shopping Cart Management (`/api/cart`)
+* `process.nextTick()`
+* `setTimeout()`
+* `setImmediate()`
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/cart` | Add a product to cart |
-| `GET` | `/api/cart/:userName` | Retrieve cart items of a user |
-| `PUT` | `/api/cart/:id` | Update product quantity |
-| `DELETE` | `/api/cart/:id` | Remove an item from cart |
+## How to Run
 
-**Sample `POST /api/cart` body:**
-```json
-{
-  "userName": "alice",
-  "productId": "<PRODUCT_OBJECT_ID>",
-  "quantity": 2
-}
-```
-
-### Module 3: Order Management (`/api/orders`)
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/orders` | Place a new order (from `products` array or user's cart if `products` omitted) |
-| `GET` | `/api/orders` | Retrieve all orders |
-| `GET` | `/api/orders/:id` | Retrieve order by ID |
-| `PUT` | `/api/orders/:id/status` | Update order status (`Shipped` or `Delivered`) |
-
-**Sample `POST /api/orders` body (explicit products):**
-```json
-{
-  "userName": "alice",
-  "products": [
-    {
-      "productId": "<PRODUCT_OBJECT_ID>",
-      "quantity": 2
-    }
-  ]
-}
-```
-
-**Sample `PUT /api/orders/:id/status` body:**
-```json
-{
-  "orderStatus": "Shipped"
-}
-```
-
-## Running Tests
+From the `JS` directory:
 
 ```bash
-npm test
+node Experiment-1/exp1.js
 ```
+
+## Expected Result
+
+The program displays the output of registered events and demonstrates the execution order of asynchronous callbacks.
+
+## Learning Outcome
+
+This experiment helps understand event-driven programming and the Node.js event loop.
